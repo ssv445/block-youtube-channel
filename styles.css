@@ -1,0 +1,130 @@
+/* YouTube Channel Blocker - Styles */
+
+/* Button wrapper for thumbnail overlay */
+.ytcb-btn-wrapper {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Show button on hover */
+ytd-rich-item-renderer:hover .ytcb-btn-wrapper,
+ytd-compact-video-renderer:hover .ytcb-btn-wrapper,
+ytd-video-renderer:hover .ytcb-btn-wrapper,
+ytd-grid-video-renderer:hover .ytcb-btn-wrapper,
+ytd-playlist-video-renderer:hover .ytcb-btn-wrapper,
+ytd-reel-item-renderer:hover .ytcb-btn-wrapper,
+ytd-rich-grid-slim-media:hover .ytcb-btn-wrapper,
+.ytcb-btn-wrapper:hover {
+  opacity: 1;
+}
+
+/* Block button styling */
+.ytcb-block-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 18px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Roboto', Arial, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.ytcb-block-btn:hover {
+  background-color: rgba(204, 0, 0, 0.9);
+  transform: scale(1.05);
+}
+
+.ytcb-block-btn svg {
+  flex-shrink: 0;
+}
+
+/* Blocked state */
+.ytcb-block-btn.ytcb-blocked {
+  background-color: rgba(204, 0, 0, 0.9);
+}
+
+.ytcb-block-btn.ytcb-blocked:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Hidden videos */
+.ytcb-hidden {
+  display: none !important;
+}
+
+/* Notification toast */
+.ytcb-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 12px 24px;
+  background-color: #323232;
+  color: #fff;
+  font-size: 14px;
+  font-family: 'Roboto', Arial, sans-serif;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 99999;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.ytcb-notification.ytcb-show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Dark mode support */
+html[dark] .ytcb-block-btn {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+html[dark] .ytcb-block-btn:hover {
+  background-color: rgba(204, 0, 0, 0.9);
+}
+
+html[dark] .ytcb-block-btn.ytcb-blocked {
+  background-color: rgba(204, 0, 0, 0.9);
+}
+
+html[dark] .ytcb-notification {
+  background-color: #fff;
+  color: #0f0f0f;
+}
+
+/* Ensure button is visible on Shorts */
+ytd-reel-item-renderer .ytcb-btn-wrapper {
+  top: auto;
+  bottom: 60px;
+  right: 8px;
+}
+
+/* Watch page - recommended videos sidebar */
+ytd-compact-video-renderer .ytcb-btn-wrapper {
+  top: 4px;
+  right: 4px;
+}
+
+ytd-compact-video-renderer .ytcb-block-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+ytd-compact-video-renderer .ytcb-block-btn svg {
+  width: 14px;
+  height: 14px;
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Channel Blocker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      min-height: 200px;
+      max-height: 500px;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #fff;
+      color: #0f0f0f;
+    }
+
+    .header {
+      padding: 16px;
+      background: linear-gradient(135deg, #cc0000, #990000);
+      color: #fff;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 12px;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: #606060;
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .channel-list {
+      list-style: none;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: #f9f9f9;
+      transition: background 0.2s;
+    }
+
+    .channel-item:hover {
+      background: #f0f0f0;
+    }
+
+    .channel-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .channel-name {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .channel-meta {
+      font-size: 11px;
+      color: #606060;
+      margin-top: 2px;
+    }
+
+    .unblock-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 16px;
+      background: #cc0000;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .unblock-btn:hover {
+      background: #990000;
+    }
+
+    .footer {
+      padding: 12px;
+      border-top: 1px solid #e0e0e0;
+      text-align: center;
+    }
+
+    .clear-all-btn {
+      padding: 8px 16px;
+      border: 1px solid #cc0000;
+      border-radius: 18px;
+      background: transparent;
+      color: #cc0000;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .clear-all-btn:hover {
+      background: #cc0000;
+      color: #fff;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>YouTube Channel Blocker</h1>
+    <p id="blocked-count">0 channels blocked</p>
+  </div>
+
+  <div class="content">
+    <input type="text" class="search-box" id="search-input" placeholder="Search blocked channels...">
+
+    <div id="empty-state" class="empty-state" style="display: none;">
+      <svg viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8 0-1.85.63-3.55 1.69-4.9L16.9 18.31C15.55 19.37 13.85 20 12 20zm6.31-3.1L7.1 5.69C8.45 4.63 10.15 4 12 4c4.42 0 8 3.58 8 8 0 1.85-.63 3.55-1.69 4.9z"/>
+      </svg>
+      <p>No channels blocked yet.<br>Hover over any video on YouTube and click "Block" to hide that channel.</p>
+    </div>
+
+    <ul class="channel-list" id="channel-list"></ul>
+  </div>
+
+  <div class="footer" id="footer" style="display: none;">
+    <button class="clear-all-btn" id="clear-all-btn">Unblock All Channels</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
