@@ -18,6 +18,7 @@ ytd-grid-video-renderer:hover .ytcb-btn-wrapper,
 ytd-playlist-video-renderer:hover .ytcb-btn-wrapper,
 ytd-reel-item-renderer:hover .ytcb-btn-wrapper,
 ytd-rich-grid-slim-media:hover .ytcb-btn-wrapper,
+yt-lockup-view-model:hover .ytcb-btn-wrapper,
 .ytcb-btn-wrapper:hover {
   opacity: 1;
 }
@@ -127,4 +128,64 @@ ytd-compact-video-renderer .ytcb-block-btn {
 ytd-compact-video-renderer .ytcb-block-btn svg {
   width: 14px;
   height: 14px;
+}
+
+/* New yt-lockup-view-model (2024+ watch page sidebar) */
+yt-lockup-view-model .ytcb-btn-wrapper {
+  top: 4px;
+  right: 4px;
+}
+
+yt-lockup-view-model .ytcb-block-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+yt-lockup-view-model .ytcb-block-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Channel page block button */
+.ytcb-channel-block-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  margin-left: 12px;
+  border: none;
+  border-radius: 20px;
+  background: #cc0000;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Roboto', Arial, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.ytcb-channel-block-btn:hover {
+  background: #a00000;
+  transform: scale(1.02);
+}
+
+/* Channel card block button (search results) */
+.ytcb-channel-card-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  margin-left: 12px;
+  border: none;
+  border-radius: 18px;
+  background: #cc0000;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Roboto', Arial, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.ytcb-channel-card-btn:hover {
+  background: #a00000;
+  transform: scale(1.02);
 }
